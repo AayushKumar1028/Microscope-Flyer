@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f8f9;
+  --color-paper-deep: #e9f0f3;
+  --color-ink: #0d1a28;
+  --color-ink-soft: #46586b;
+  --color-navy: #223572;
+  --color-ice: #e1f1ff;
+  --color-lens: #7cf3f7;
+  --color-hair: #c6d6dd;
+
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    scrollbar-color: var(--color-navy) var(--color-paper);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-lens);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- technical drawing helpers ---------- */
+
+.rule {
+  border-color: color-mix(in srgb, var(--color-hair) 80%, transparent);
+}
+
+.tick-frame {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-hair) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-hair) 55%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
+}
+
+.vignette {
+  background: radial-gradient(120% 90% at 50% 40%, #ffffff 0%, var(--color-paper) 58%, var(--color-paper-deep) 100%);
+}
+
+.tick-ring {
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--color-hair) 95%, transparent) 0deg 0.5deg,
+    transparent 0.5deg 5deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 11px), #000 calc(100% - 10px) calc(100% - 2px), transparent 100%);
+  mask: radial-gradient(closest-side, transparent calc(100% - 11px), #000 calc(100% - 10px) calc(100% - 2px), transparent 100%);
+}
+
+/* ---------- load / scroll reveals ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(6px);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.reveal-mask > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.reveal-mask.is-in > span {
+  transform: none;
+}
+
+/* ---------- aperture rings ---------- */
+
+@keyframes aperture-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-24deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.aperture {
+  animation: aperture-in 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.drift-slow {
+  animation: drift 90s linear infinite;
+  transform-origin: center;
+}
+
+.breathe {
+  animation: breathe 7s ease-in-out infinite;
+}
+
+/* ---------- marquee ---------- */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--speed, 46s) linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- spotlight cards ---------- */
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  background: color-mix(in srgb, #ffffff 92%, transparent);
+  transition:
+    border-color 400ms ease,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 500ms ease;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--color-lens) 55%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 450ms ease;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.spotlight:hover::before,
+.spotlight:focus-within::before {
+  opacity: 1;
+}
+
+.spotlight:hover {
+  border-color: color-mix(in srgb, var(--color-navy) 35%, transparent);
+  box-shadow: 0 26px 60px -42px rgba(13, 26, 40, 0.55);
+  transform: translateY(-2px);
+}
+
+/* ---------- parts list + drawing hotspots ---------- */
+
+.part-row {
+  transition: background-color 400ms ease;
+}
+
+.part-row[data-active="true"] {
+  background: color-mix(in srgb, var(--color-ice) 78%, transparent);
+}
+
+.part-row[data-active="true"] .part-index {
+  color: var(--color-navy);
+}
+
+.part-row .part-dot {
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), background-color 400ms ease;
+}
+
+.part-row[data-active="true"] .part-dot {
+  background: var(--color-navy);
+  transform: scale(1.12);
+}
+
+.hotspot {
+  fill: none;
+  stroke: var(--color-navy);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 5;
+  opacity: 0;
+  transition: opacity 350ms ease, r 350ms ease;
+  transform-box: fill-box;
+  pointer-events: all;
+}
+
+.hotspot[data-active="true"] {
+  opacity: 1;
+  stroke: var(--color-navy);
+  stroke-dasharray: none;
+  fill: color-mix(in srgb, var(--color-lens) 30%, transparent);
+  animation: hotspot-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hotspot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- scroll-struck list ---------- */
+
+.strike-item {
+  position: relative;
+}
+
+.strike-item > span {
+  position: relative;
+  display: inline-block;
+  transition: color 500ms ease;
+}
+
+.strike-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 55%;
+  height: 1px;
+  width: 100%;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--d, 0ms) + 300ms);
+}
+
+.strike-item.is-in::after {
+  transform: scaleX(1);
+}
+
+.strike-item.is-in > span {
+  color: var(--color-ink);
+}
+
+/* ---------- scroll progress ---------- */
+
+.progress {
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  transition: transform 120ms linear;
+}
+
+/* ---------- nav ---------- */
+
+.nav-solid {
+  background: color-mix(in srgb, var(--color-paper) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-hair) 60%, transparent);
+}
+
+.nav-hidden {
+  transform: translateY(-102%);
+}
+
+#nav {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), background-color 400ms ease,
+    border-color 400ms ease;
+}
+
+/* ---------- links ---------- */
+
+.link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 2px;
+}
+
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 1px;
+}
+
+.underline-grow {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.underline-grow:hover {
+  background-size: 0% 1px;
+}
+
+.lift {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lift:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-mask > span {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .aperture,
+  .drift-slow,
+  .breathe,
+  .marquee-track,
+  .hotspot[data-active="true"] {
+    animation: none !important;
+  }
+}

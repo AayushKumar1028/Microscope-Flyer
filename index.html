@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en" class="scroll-pt-24">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To Boldly Zoom — a minimalist microscope</title>
+    <meta
+      name="description"
+      content="A microscope redesigned around simplicity and ease: one body, one focus knob, nothing hidden."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body class="bg-paper text-ink antialiased">
+    <div class="fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent">
+      <div id="progress" class="progress h-full w-full origin-left bg-navy/80"></div>
+    </div>
+
+    <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <g
+          id="scope"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          vector-effect="non-scaling-stroke"
+        >
+          <path d="M150 26v16" />
+          <rect x="143" y="42" width="36" height="30" rx="5" />
+          <rect x="152" y="72" width="18" height="132" rx="4" />
+          <path d="M170 150h26" />
+          <rect x="196" y="118" width="16" height="234" rx="8" />
+          <circle cx="161" cy="212" r="9" />
+          <rect x="151" y="222" width="20" height="28" rx="3" />
+          <path d="M151 250l4 9h12l4-9" />
+          <rect x="70" y="276" width="150" height="10" rx="5" />
+          <circle cx="161" cy="281" r="5" />
+          <path d="M96 286v56" />
+          <circle cx="214" cy="248" r="15" />
+          <circle cx="214" cy="248" r="5.5" />
+          <path d="M161 290v14" />
+          <path d="M152 304h18l-4 12h-10z" />
+          <path d="M161 316v26" />
+          <rect x="62" y="342" width="176" height="14" rx="7" />
+        </g>
+      </defs>
+    </svg>
+
+    <header id="nav" class="fixed inset-x-0 top-[2px] z-40">
+      <div class="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 sm:px-8">
+        <a href="#top" class="group flex items-center gap-3">
+          <span class="relative grid h-9 w-9 place-items-center">
+            <span class="absolute inset-0 rounded-full border rule"></span>
+            <span class="absolute inset-[26%] rounded-full border rule"></span>
+            <span class="h-1 w-1 rounded-full bg-navy"></span>
+          </span>
+          <span class="flex items-baseline gap-2">
+            <span class="font-display text-2xl leading-none">Zoom</span>
+            <span class="hidden font-mono text-[10px] tracking-[0.18em] text-ink-soft sm:inline">MICROSCOPE</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-8 md:flex" aria-label="Sections">
+          <a href="#problem" class="link text-sm text-ink-soft hover:text-ink">Problem</a>
+          <a href="#design" class="link text-sm text-ink-soft hover:text-ink">Design</a>
+          <a href="#anatomy" class="link text-sm text-ink-soft hover:text-ink">Anatomy</a>
+          <a href="#parts" class="link text-sm text-ink-soft hover:text-ink">Parts</a>
+          <a
+            href="#contact"
+            class="rounded-full border border-navy/25 px-4 py-2 text-sm text-navy transition-colors duration-300 hover:bg-navy hover:text-paper"
+            >Contact</a
+          >
+        </nav>
+
+        <button
+          id="nav-toggle"
+          type="button"
+          class="grid h-10 w-10 place-items-center rounded-full border rule md:hidden"
+          aria-expanded="false"
+          aria-controls="nav-mobile"
+          aria-label="Open menu"
+        >
+          <span class="flex w-4 flex-col gap-[5px]">
+            <span class="h-[1.5px] w-full bg-ink transition-transform duration-300"></span>
+            <span class="h-[1.5px] w-full bg-ink transition-transform duration-300"></span>
+          </span>
+        </button>
+      </div>
+
+      <div id="nav-mobile" class="hidden border-y rule bg-paper/95 backdrop-blur md:hidden">
+        <nav class="mx-auto flex max-w-[1240px] flex-col px-5 py-2" aria-label="Sections">
+          <a href="#problem" class="border-b rule py-3 text-sm text-ink-soft">Problem</a>
+          <a href="#design" class="border-b rule py-3 text-sm text-ink-soft">Design</a>
+          <a href="#anatomy" class="border-b rule py-3 text-sm text-ink-soft">Anatomy</a>
+          <a href="#parts" class="border-b rule py-3 text-sm text-ink-soft">Parts</a>
+          <a href="#contact" class="py-3 text-sm text-navy">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-40">
+        <div class="pointer-events-none absolute inset-0 vignette"></div>
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-[0.55] tick-frame"
+          style="mask-image: radial-gradient(80% 70% at 50% 10%, #000 0%, transparent 75%)"
+        ></div>
+
+        <div class="relative mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+            <div class="lg:col-span-7">
+              <div class="reveal flex items-center gap-3" style="--d: 60ms">
+                <span class="h-px w-10 bg-hair"></span>
+                <p class="font-mono text-[11px] tracking-[0.16em] text-ink-soft">OPTICAL DEVICE — DESIGN STUDY</p>
+              </div>
+
+              <h1
+                class="reveal mt-7 font-display text-[clamp(2.9rem,7.2vw,5.6rem)] leading-[0.94] tracking-[-0.015em]"
+                style="--d: 140ms"
+              >
+                To boldly zoom<br />
+                <span class="italic">where no eye</span><br />
+                has zoomed before.
+              </h1>
+
+              <p class="reveal mt-8 max-w-[46ch] text-[17px] leading-relaxed text-ink-soft sm:text-lg" style="--d: 260ms">
+                A microscope stripped back to the parts that earn their place. One body, one focus
+                knob, nothing hidden inside a housing. The design work was not adding features. It
+                was removing everything that made the instrument hard to pick up and use.
+              </p>
+
+              <div class="reveal mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style="--d: 360ms">
+                <a
+                  href="#problem"
+                  class="group inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm text-paper transition-transform duration-500 hover:-translate-y-0.5"
+                >
+                  Start with the problem
+                  <span class="relative block h-4 w-4 overflow-hidden" aria-hidden="true">
+                    <span class="absolute inset-0 grid place-items-center transition-transform duration-500 group-hover:translate-y-4">↓</span>
+                    <span class="absolute inset-0 grid translate-y-[-16px] place-items-center transition-transform duration-500 group-hover:translate-y-0">↓</span>
+                  </span>
+                </a>
+                <a href="#anatomy" class="link text-sm text-navy">See the anatomy of the build</a>
+              </div>
+
+              <dl class="reveal mt-14 grid max-w-lg grid-cols-2 gap-y-5 border-t rule pt-6 text-sm sm:grid-cols-3" style="--d: 460ms">
+                <div>
+                  <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">PRESENTED BY</dt>
+                  <dd class="mt-1">Aayush Kumar</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">FORM</dt>
+                  <dd class="mt-1">Monocular, upright</dd>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                  <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">STATUS</dt>
+                  <dd class="mt-1">Prototype</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="relative lg:col-span-5">
+              <div id="lens" class="relative mx-auto aspect-square w-full max-w-[430px] lg:max-w-none">
+                <div class="aperture absolute inset-0" style="--d: 120ms">
+                  <div class="absolute inset-0 rounded-full border rule"></div>
+                  <div class="absolute inset-[6%] rounded-full border rule"></div>
+                </div>
+                <div class="aperture absolute inset-0" style="--d: 260ms">
+                  <div class="tick-ring drift-slow absolute inset-[2%] rounded-full opacity-70"></div>
+                </div>
+                <div class="aperture absolute inset-0" style="--d: 380ms">
+                  <div class="absolute inset-[13%] rounded-full border border-hair/60"></div>
+                </div>
+
+                <div
+                  class="aperture absolute inset-[16%] overflow-hidden rounded-full border border-hair bg-white shadow-[0_40px_90px_-60px_rgba(34,53,114,0.75)]"
+                  style="--d: 520ms"
+                >
+                  <div class="absolute inset-0 vignette"></div>
+                  <div class="breathe absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lens/25 blur-2xl"></div>
+                  <svg
+                    data-parallax="0.045"
+                    viewBox="0 0 300 380"
+                    class="absolute inset-x-0 bottom-[-2%] mx-auto h-[92%] w-auto text-navy/85"
+                    role="img"
+                    aria-label="Line drawing of the microscope"
+                  >
+                    <use href="#scope" />
+                  </svg>
+                </div>
+
+                <div class="pointer-events-none absolute inset-0">
+                  <span class="absolute left-1/2 top-[-6px] h-3 w-px bg-hair"></span>
+                  <span class="absolute bottom-[-6px] left-1/2 h-3 w-px bg-hair"></span>
+                  <span class="absolute left-[-6px] top-1/2 h-px w-3 bg-hair"></span>
+                  <span class="absolute right-[-6px] top-1/2 h-px w-3 bg-hair"></span>
+                </div>
+
+                <p class="absolute -right-2 top-[16%] hidden font-mono text-[10px] tracking-[0.12em] text-ink-soft sm:block">single focus knob</p>
+                <p class="absolute -left-4 bottom-[18%] hidden font-mono text-[10px] tracking-[0.12em] text-ink-soft sm:block">open frame</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="marquee relative overflow-hidden border-y rule bg-white/60 py-4">
+        <div class="marquee-track" style="--speed: 52s">
+          <div class="flex shrink-0 items-center">
+            <span class="mx-7 font-display text-lg italic text-ink-soft">simplicity</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">EYEPIECE</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-display text-lg italic text-ink-soft">clarity</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">BODY TUBE</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-display text-lg italic text-ink-soft">ease</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">OBJECTIVE</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-display text-lg italic text-ink-soft">no tools</span>
+            <span class="mx-7 h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">STAGE</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-display text-lg italic text-ink-soft">focus</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">BASE</span>
+            <span class="mx-7 h-1 w-1 rounded-full bg-hair"></span>
+          </div>
+          <div class="flex shrink-0 items-center" aria-hidden="true">
+            <span class="mx-7 font-display text-lg italic text-ink-soft">simplicity</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">EYEPIECE</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-display text-lg italic text-ink-soft">clarity</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">BODY TUBE</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-display text-lg italic text-ink-soft">ease</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">OBJECTIVE</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-display text-lg italic text-ink-soft">no tools</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">STAGE</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-display text-lg italic text-ink-soft">focus</span>
+            <span class="h-1 w-1 rounded-full bg-hair"></span>
+            <span class="mx-7 font-mono text-[11px] tracking-[0.15em] text-ink-soft">BASE</span>
+            <span class="mx-7 h-1 w-1 rounded-full bg-hair"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="problem" class="relative py-20 sm:py-28">
+        <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div class="reveal flex items-baseline justify-between gap-6 border-b rule pb-5">
+            <h2 class="font-display text-3xl sm:text-4xl">The problem, then the answer</h2>
+            <span class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">01 / 04</span>
+          </div>
+
+          <div class="mt-14 grid gap-0 md:grid-cols-2">
+            <div class="reveal pr-0 md:pr-14" style="--d: 60ms">
+              <p class="font-mono text-[11px] tracking-[0.14em] text-ink-soft">WHAT WAS THE PROBLEM?</p>
+              <h3 class="mt-4 max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.02]">
+                The over complicated design.
+              </h3>
+              <p class="mt-6 max-w-[44ch] leading-relaxed text-ink-soft">
+                A school microscope arrives as a sealed black box with four controls, a manual, and a
+                shape that only makes sense to someone who already knows how to use it. Every extra
+                layer of housing is a part you cannot see, cannot clean, and cannot fix.
+              </p>
+
+              <ul class="mt-10 space-y-1 text-lg">
+                <li class="strike-item border-b rule py-3.5">
+                  <span class="text-ink-soft">Layers of plastic housing</span>
+                </li>
+                <li class="strike-item border-b rule py-3.5" style="--d: 120ms">
+                  <span class="text-ink-soft">Four separate adjustment controls</span>
+                </li>
+                <li class="strike-item border-b rule py-3.5" style="--d: 240ms">
+                  <span class="text-ink-soft">An assembly nobody can open</span>
+                </li>
+                <li class="strike-item py-3.5" style="--d: 360ms">
+                  <span class="text-ink-soft">Instructions required before first use</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="reveal relative mt-14 md:mt-0 md:border-l md:border-hair/70 md:pl-14" style="--d: 220ms">
+              <div class="pointer-events-none absolute -left-px top-0 hidden h-24 w-px bg-gradient-to-b from-navy to-transparent md:block" aria-hidden="true"></div>
+              <p class="font-mono text-[11px] tracking-[0.14em] text-navy">OUR SOLUTION</p>
+              <h3 class="mt-4 max-w-[16ch] font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.02] text-navy">
+                A minimalist design that values simplicity and ease at heart.
+              </h3>
+              <p class="mt-6 max-w-[44ch] leading-relaxed text-ink-soft">
+                Start again from the light path. Keep the handful of parts that carry the image, put
+                them on one open frame, and give the user a single control. What is left is an
+                instrument you can understand by looking at it.
+              </p>
+
+              <div class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border rule bg-hair/60">
+                <div class="bg-paper p-5">
+                  <p class="font-display text-4xl leading-none text-navy">1</p>
+                  <p class="mt-2 text-sm text-ink-soft">motion to learn</p>
+                </div>
+                <div class="bg-paper p-5">
+                  <p class="font-display text-4xl leading-none text-navy">0</p>
+                  <p class="mt-2 text-sm text-ink-soft">tools to assemble</p>
+                </div>
+              </div>
+
+              <div class="mt-8 flex items-center gap-4">
+                <span class="h-px flex-1 bg-hair"></span>
+                <a href="#design" class="link shrink-0 text-sm text-navy">How it was reduced →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="design" class="relative border-y rule bg-white/50 py-20 sm:py-28">
+        <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div class="reveal flex flex-col gap-6 border-b rule pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <h2 class="max-w-[20ch] font-display text-3xl leading-[1.05] sm:text-4xl">
+              Three rules kept the drawing honest
+            </h2>
+            <span class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">02 / 04</span>
+          </div>
+
+          <div class="mt-12 grid gap-5 md:grid-cols-3">
+            <article class="spotlight reveal group rounded-2xl border rule p-7" style="--d: 60ms" data-spotlight>
+              <div class="flex items-start justify-between">
+                <span class="grid h-11 w-11 place-items-center rounded-full border border-hair">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5 text-navy" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <circle cx="12" cy="12" r="7" />
+                    <path d="M12 5v3M12 16v3M5 12h3M16 12h3" />
+                  </svg>
+                </span>
+                <span class="font-mono text-[10px] text-ink-soft">A</span>
+              </div>
+              <h3 class="mt-8 font-display text-2xl leading-tight">Fewer parts, fewer failures</h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-ink-soft">
+                Each component left on the instrument has a job. Anything that could not justify
+                itself came off the drawing, not into a housing.
+              </p>
+            </article>
+
+            <article class="spotlight reveal group rounded-2xl border rule p-7" style="--d: 160ms" data-spotlight>
+              <div class="flex items-start justify-between">
+                <span class="grid h-11 w-11 place-items-center rounded-full border border-hair">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5 text-navy" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z" />
+                    <circle cx="12" cy="12" r="2.6" />
+                  </svg>
+                </span>
+                <span class="font-mono text-[10px] text-ink-soft">B</span>
+              </div>
+              <h3 class="mt-8 font-display text-2xl leading-tight">Readable at a glance</h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-ink-soft">
+                The mechanism stays in the open. You can see how focus moves through the frame,
+                because the frame does not hide it.
+              </p>
+            </article>
+
+            <article class="spotlight reveal group rounded-2xl border rule p-7" style="--d: 260ms" data-spotlight>
+              <div class="flex items-start justify-between">
+                <span class="grid h-11 w-11 place-items-center rounded-full border border-hair">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5 text-navy" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M4 12a8 8 0 1 1 8 8" />
+                    <path d="M4 12l3-3M4 12l3 3" />
+                  </svg>
+                </span>
+                <span class="font-mono text-[10px] text-ink-soft">C</span>
+              </div>
+              <h3 class="mt-8 font-display text-2xl leading-tight">One motion to learn</h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-ink-soft">
+                Place the slide, turn the knob, look. There is no second control to discover and no
+                sequence to memorise.
+              </p>
+            </article>
+          </div>
+
+          <div class="reveal mt-14 rounded-2xl border rule bg-paper p-6 sm:p-9" style="--d: 120ms">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p class="text-sm text-ink-soft">What the drawing went through, from a sealed body to an open frame.</p>
+              <span class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">REDUCTION, IN THREE STEPS</span>
+            </div>
+            <ol class="mt-7 grid gap-4 sm:grid-cols-3">
+              <li class="rounded-xl border rule bg-white/70 p-5">
+                <p class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">SEALED BODY</p>
+                <p class="mt-3 font-display text-xl">Housing everywhere</p>
+                <p class="mt-1.5 text-sm text-ink-soft">Parts hidden, nothing serviceable.</p>
+                <span class="mt-5 block h-1 w-full rounded-full bg-hair/70"></span>
+              </li>
+              <li class="rounded-xl border rule bg-white/70 p-5">
+                <p class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">STRIPPED</p>
+                <p class="mt-3 font-display text-xl">Housing removed</p>
+                <p class="mt-1.5 text-sm text-ink-soft">The frame carries what the shell did.</p>
+                <span class="mt-5 block h-1 w-2/3 rounded-full bg-navy/40"></span>
+              </li>
+              <li class="rounded-xl border rule bg-white/70 p-5">
+                <p class="font-mono text-[10px] tracking-[0.14em] text-navy">OPEN FRAME</p>
+                <p class="mt-3 font-display text-xl">One control left</p>
+                <p class="mt-1.5 text-sm text-ink-soft">Focus by hand, read by eye.</p>
+                <span class="mt-5 block h-1 w-1/3 rounded-full bg-navy"></span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="anatomy" class="relative py-20 sm:py-28">
+        <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div class="reveal flex flex-col gap-6 border-b rule pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <h2 class="max-w-[22ch] font-display text-3xl leading-[1.05] sm:text-4xl">Anatomy of the instrument</h2>
+            <span class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">03 / 04</span>
+          </div>
+
+          <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
+            <div class="lg:sticky lg:top-28 lg:col-span-6 lg:self-start">
+              <div class="relative rounded-3xl border rule bg-white/70 p-6 sm:p-10">
+                <div class="pointer-events-none absolute inset-0 rounded-3xl tick-frame opacity-40"></div>
+                <div class="relative mx-auto aspect-[300/380] w-full max-w-[380px]">
+                  <svg viewBox="0 0 300 380" class="h-full w-full text-navy/80" aria-hidden="true">
+                    <g data-parallax="0.02"><use href="#scope" /></g>
+                    <g class="hotspots">
+                      <circle class="hotspot" data-part="1" cx="161" cy="52" r="17" />
+                      <circle class="hotspot" data-part="2" cx="161" cy="124" r="15" />
+                      <circle class="hotspot" data-part="3" cx="207" cy="176" r="14" />
+                      <circle class="hotspot" data-part="4" cx="214" cy="248" r="19" />
+                      <circle class="hotspot" data-part="5" cx="96" cy="281" r="15" />
+                      <circle class="hotspot" data-part="6" cx="161" cy="240" r="14" />
+                      <circle class="hotspot" data-part="7" cx="161" cy="308" r="14" />
+                      <circle class="hotspot" data-part="8" cx="96" cy="349" r="16" />
+                    </g>
+                  </svg>
+                </div>
+                <div class="relative mt-6 flex items-center justify-between border-t rule pt-4">
+                  <span class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">FIG. 01 — ELEVATION</span>
+                  <span class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">NOT TO SCALE</span>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-ink-soft">
+                Point at a part, or tab through the list, to see where it sits on the frame.
+              </p>
+            </div>
+
+            <div class="lg:col-span-6">
+              <ul id="parts-list" class="overflow-hidden rounded-2xl border rule bg-white/60">
+                <li class="part-row flex cursor-default items-start gap-5 border-b rule px-5 py-5" data-part="1" tabindex="0">
+                  <span class="part-dot mt-2 h-2 w-2 shrink-0 rounded-full bg-hair"></span>
+                  <span class="part-index w-6 shrink-0 pt-0.5 font-mono text-[11px] text-ink-soft">01</span>
+                  <span class="flex-1">
+                    <span class="block font-display text-xl">Eyepiece</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-ink-soft">The lens you look through. Sets the first stage of magnification.</span>
+                  </span>
+                </li>
+                <li class="part-row flex cursor-default items-start gap-5 border-b rule px-5 py-5" data-part="2" tabindex="0">
+                  <span class="part-dot mt-2 h-2 w-2 shrink-0 rounded-full bg-hair"></span>
+                  <span class="part-index w-6 shrink-0 pt-0.5 font-mono text-[11px] text-ink-soft">02</span>
+                  <span class="flex-1">
+                    <span class="block font-display text-xl">Body tube</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-ink-soft">Fixed length. Holds the eyepiece and the objective on one axis of light.</span>
+                  </span>
+                </li>
+                <li class="part-row flex cursor-default items-start gap-5 border-b rule px-5 py-5" data-part="3" tabindex="0">
+                  <span class="part-dot mt-2 h-2 w-2 shrink-0 rounded-full bg-hair"></span>
+                  <span class="part-index w-6 shrink-0 pt-0.5 font-mono text-[11px] text-ink-soft">03</span>
+                  <span class="flex-1">
+                    <span class="block font-display text-xl">Arm</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-ink-soft">The spine of the instrument. Carries the head over the stage without a shell.</span>
+                  </span>
+                </li>
+                <li class="part-row flex cursor-default items-start gap-5 border-b rule px-5 py-5" data-part="4" tabindex="0">
+                  <span class="part-dot mt-2 h-2 w-2 shrink-0 rounded-full bg-hair"></span>
+                  <span class="part-index w-6 shrink-0 pt-0.5 font-mono text-[11px] text-ink-soft">04</span>
+                  <span class="flex-1">
+                    <span class="block font-display text-xl">Focus knob</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-ink-soft">The only control on the instrument. Turns a rack that lifts the tube.</span>
+                  </span>
+                </li>
+                <li class="part-row flex cursor-default items-start gap-5 border-b rule px-5 py-5" data-part="5" tabindex="0">
+                  <span class="part-dot mt-2 h-2 w-2 shrink-0 rounded-full bg-hair"></span>
+                  <span class="part-index w-6 shrink-0 pt-0.5 font-mono text-[11px] text-ink-soft">05</span>
+                  <span class="flex-1">
+                    <span class="block font-display text-xl">Stage</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-ink-soft">A flat platform with one aperture. The slide rests, the light passes.</span>
+                  </span>
+                </li>
+                <li class="part-row flex cursor-default items-start gap-5 border-b rule px-5 py-5" data-part="6" tabindex="0">
+                  <span class="part-dot mt-2 h-2 w-2 shrink-0 rounded-full bg-hair"></span>
+                  <span class="part-index w-6 shrink-0 pt-0.5 font-mono text-[11px] text-ink-soft">06</span>
+                  <span class="flex-1">
+                    <span class="block font-display text-xl">Objective</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-ink-soft">Focused short, close to the slide. Gathers the detail the eyepiece then spreads.</span>
+                  </span>
+                </li>
+                <li class="part-row flex cursor-default items-start gap-5 border-b rule px-5 py-5" data-part="7" tabindex="0">
+                  <span class="part-dot mt-2 h-2 w-2 shrink-0 rounded-full bg-hair"></span>
+                  <span class="part-index w-6 shrink-0 pt-0.5 font-mono text-[11px] text-ink-soft">07</span>
+                  <span class="flex-1">
+                    <span class="block font-display text-xl">Illuminator</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-ink-soft">Sends light up through the aperture, straight into the specimen.</span>
+                  </span>
+                </li>
+                <li class="part-row flex cursor-default items-start gap-5 px-5 py-5" data-part="8" tabindex="0">
+                  <span class="part-dot mt-2 h-2 w-2 shrink-0 rounded-full bg-hair"></span>
+                  <span class="part-index w-6 shrink-0 pt-0.5 font-mono text-[11px] text-ink-soft">08</span>
+                  <span class="flex-1">
+                    <span class="block font-display text-xl">Base</span>
+                    <span class="mt-1 block text-sm leading-relaxed text-ink-soft">Broad and weighted. Keeps the view steady when the knob is turned.</span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative border-t rule bg-white/50 py-16 sm:py-20">
+        <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div class="reveal flex flex-col gap-3 border-b rule pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <h2 class="font-display text-2xl sm:text-3xl">Drawing sheet</h2>
+            <p class="max-w-[46ch] text-sm text-ink-soft">
+              Three views of the same frame. The drawing is the fastest way to see how little is left.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-5 md:grid-cols-3">
+            <figure class="reveal rounded-2xl border rule bg-paper p-5" style="--d: 60ms">
+              <div class="grid aspect-[4/5] place-items-center overflow-hidden rounded-xl bg-white/70 tick-frame">
+                <svg viewBox="0 0 300 380" class="h-[88%] w-auto text-navy/75" role="img" aria-label="Front elevation">
+                  <g transform="translate(300,0) scale(-1,1)"><use href="#scope" /></g>
+                </svg>
+              </div>
+              <figcaption class="mt-4 flex items-center justify-between font-mono text-[10px] tracking-[0.12em] text-ink-soft">
+                <span>FRONT ELEVATION</span><span>02 A</span>
+              </figcaption>
+            </figure>
+
+            <figure class="reveal rounded-2xl border rule bg-paper p-5" style="--d: 160ms">
+              <div class="grid aspect-[4/5] place-items-center overflow-hidden rounded-xl bg-white/70 tick-frame">
+                <svg viewBox="0 0 240 300" class="h-[80%] w-auto text-navy/75" role="img" aria-label="Plan view">
+                  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="30" y="60" width="180" height="160" rx="14" />
+                    <rect x="58" y="104" width="96" height="60" rx="3" />
+                    <circle cx="106" cy="134" r="10" />
+                    <rect x="166" y="92" width="26" height="96" rx="6" />
+                    <circle cx="154" cy="134" r="11" />
+                    <circle cx="204" cy="134" r="11" />
+                    <path stroke-dasharray="4 6" d="M106 38v224M18 134h204" />
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="mt-4 flex items-center justify-between font-mono text-[10px] tracking-[0.12em] text-ink-soft">
+                <span>PLAN VIEW</span><span>02 B</span>
+              </figcaption>
+            </figure>
+
+            <figure class="reveal rounded-2xl border rule bg-paper p-5" style="--d: 260ms">
+              <div class="grid aspect-[4/5] place-items-center overflow-hidden rounded-xl bg-white/70 tick-frame">
+                <svg viewBox="0 0 200 260" class="h-[72%] w-auto text-navy/75" role="img" aria-label="Detail of the objective and stage">
+                  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="100" cy="124" r="62" stroke-dasharray="5 7" />
+                    <rect x="84" y="40" width="32" height="56" rx="4" />
+                    <path d="M84 96l7 16h18l7-16" />
+                    <path d="M56 124h88" />
+                    <circle cx="100" cy="124" r="7" />
+                    <path d="M100 132v22" />
+                    <path d="M84 154h32l-5 14h-22z" />
+                    <path d="M160 40v168" stroke-dasharray="4 6" />
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="mt-4 flex items-center justify-between font-mono text-[10px] tracking-[0.12em] text-ink-soft">
+                <span>DETAIL A — OPTIC &amp; STAGE</span><span>02 C</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="parts" class="relative py-20 sm:py-28">
+        <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div class="reveal flex flex-col gap-6 border-b rule pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <h2 class="max-w-[20ch] font-display text-3xl leading-[1.05] sm:text-4xl">
+              Everything the instrument is made of
+            </h2>
+            <span class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">04 / 04</span>
+          </div>
+
+          <div class="reveal mt-12 overflow-x-auto" style="--d: 80ms">
+            <table class="w-full min-w-[620px] border-collapse text-left">
+              <caption class="sr-only">Bill of parts for the microscope</caption>
+              <thead>
+                <tr class="border-b rule font-mono text-[10px] tracking-[0.14em] text-ink-soft">
+                  <th scope="col" class="w-16 py-4 pr-4 font-normal">NO.</th>
+                  <th scope="col" class="w-56 py-4 pr-4 font-normal">PART</th>
+                  <th scope="col" class="py-4 font-normal">WHAT IT DOES</th>
+                </tr>
+              </thead>
+              <tbody class="text-[15px]">
+                <tr class="lift border-b rule transition-colors hover:bg-ice/50">
+                  <td class="py-5 pr-4 font-mono text-[11px] text-ink-soft">01</td>
+                  <td class="py-5 pr-4 font-display text-lg">Eyepiece</td>
+                  <td class="py-5 text-ink-soft">Second lens in the path. Turns the image upright for the eye.</td>
+                </tr>
+                <tr class="lift border-b rule transition-colors hover:bg-ice/50">
+                  <td class="py-5 pr-4 font-mono text-[11px] text-ink-soft">02</td>
+                  <td class="py-5 pr-4 font-display text-lg">Body tube</td>
+                  <td class="py-5 text-ink-soft">Sets the distance between the two lenses so the image lands in focus.</td>
+                </tr>
+                <tr class="lift border-b rule transition-colors hover:bg-ice/50">
+                  <td class="py-5 pr-4 font-mono text-[11px] text-ink-soft">03</td>
+                  <td class="py-5 pr-4 font-display text-lg">Arm</td>
+                  <td class="py-5 text-ink-soft">Carries the tube and stage on one rigid frame, replacing the housing.</td>
+                </tr>
+                <tr class="lift border-b rule transition-colors hover:bg-ice/50">
+                  <td class="py-5 pr-4 font-mono text-[11px] text-ink-soft">04</td>
+                  <td class="py-5 pr-4 font-display text-lg">Focus knob</td>
+                  <td class="py-5 text-ink-soft">Drives the rack. One wheel, both directions, no locking screw.</td>
+                </tr>
+                <tr class="lift border-b rule transition-colors hover:bg-ice/50">
+                  <td class="py-5 pr-4 font-mono text-[11px] text-ink-soft">05</td>
+                  <td class="py-5 pr-4 font-display text-lg">Stage</td>
+                  <td class="py-5 text-ink-soft">Holds the slide flat over the aperture without clips to lose.</td>
+                </tr>
+                <tr class="lift border-b rule transition-colors hover:bg-ice/50">
+                  <td class="py-5 pr-4 font-mono text-[11px] text-ink-soft">06</td>
+                  <td class="py-5 pr-4 font-display text-lg">Objective</td>
+                  <td class="py-5 text-ink-soft">The close lens. Fixed in place rather than swung on a turret.</td>
+                </tr>
+                <tr class="lift border-b rule transition-colors hover:bg-ice/50">
+                  <td class="py-5 pr-4 font-mono text-[11px] text-ink-soft">07</td>
+                  <td class="py-5 pr-4 font-display text-lg">Illuminator</td>
+                  <td class="py-5 text-ink-soft">Points light through the specimen, aligned with the optical axis.</td>
+                </tr>
+                <tr class="lift transition-colors hover:bg-ice/50">
+                  <td class="py-5 pr-4 font-mono text-[11px] text-ink-soft">08</td>
+                  <td class="py-5 pr-4 font-display text-lg">Base</td>
+                  <td class="py-5 text-ink-soft">Ground contact. Wide enough that the frame does not walk while focusing.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="reveal mt-6 max-w-[56ch] text-sm text-ink-soft" style="--d: 160ms">
+            Eight parts in total, and no fasteners that need a tool. The next drawing set adds
+            dimensions, materials and the assembly order.
+          </p>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden bg-navy py-24 text-ice sm:py-32">
+        <div class="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-lens/25"></div>
+        <div class="pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-lens/15"></div>
+        <div class="breathe pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lens/20 blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-[900px] px-5 text-center sm:px-8">
+          <div class="reveal-mask overflow-hidden" data-reveal-mask>
+            <span class="font-display text-[clamp(1.9rem,4.4vw,3.4rem)] leading-[1.12]">
+              Perfection is reached not when there is nothing more to add, but when there is nothing
+              left to take away.
+            </span>
+          </div>
+          <p class="reveal mt-10 font-mono text-[10px] tracking-[0.16em] text-ice/60" style="--d: 300ms">
+            ANTOINE DE SAINT-EXUPÉRY
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" class="relative py-20 sm:py-28">
+        <div class="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div class="grid gap-12 lg:grid-cols-12">
+            <div class="reveal lg:col-span-7">
+              <p class="font-mono text-[11px] tracking-[0.14em] text-ink-soft">THE PROJECT</p>
+              <h2 class="mt-4 max-w-[16ch] font-display text-[clamp(2.4rem,5.6vw,4rem)] leading-[0.98]">
+                Take a look<br /><span class="italic">through it.</span>
+              </h2>
+              <p class="mt-6 max-w-[46ch] leading-relaxed text-ink-soft">
+                A working prototype, shown with its drawings and its parts laid out beside it. Ask
+                about the optics, the frame, or what did not survive the reduction.
+              </p>
+            </div>
+
+            <div class="reveal lg:col-span-5 lg:pl-10" style="--d: 160ms">
+              <dl class="divide-y divide-hair/70 border-y border-hair/70">
+                <div class="flex items-baseline justify-between gap-6 py-4">
+                  <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">PRESENTED BY</dt>
+                  <dd class="text-right">Aayush Kumar</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-6 py-4">
+                  <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">PROJECT</dt>
+                  <dd class="text-right">Microscope Flyer</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-6 py-4">
+                  <dt class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">REPOSITORY</dt>
+                  <dd class="text-right">
+                    <a href="https://github.com/AayushKumar1028/Microscope-Flyer" target="_blank" rel="noreferrer" class="link text-navy">AayushKumar1028</a>
+                  </dd>
+                </div>
+              </dl>
+              <a
+                href="https://github.com/AayushKumar1028/Microscope-Flyer"
+                target="_blank"
+                rel="noreferrer"
+                class="group mt-8 inline-flex items-center gap-2 text-sm text-navy"
+              >
+                <span class="underline-grow">Open the project files</span>
+                <span class="transition-transform duration-500 group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t rule bg-white/60">
+      <div class="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div class="flex items-center gap-3">
+          <span class="relative grid h-7 w-7 place-items-center">
+            <span class="absolute inset-0 rounded-full border rule"></span>
+            <span class="h-1 w-1 rounded-full bg-navy"></span>
+          </span>
+          <p class="font-display text-lg leading-none">Zoom</p>
+          <span class="font-mono text-[10px] tracking-[0.14em] text-ink-soft">A MINIMALIST MICROSCOPE</span>
+        </div>
+        <p class="text-xs text-ink-soft">Design study, 2026. Built with HTML, Tailwind CSS and vanilla JavaScript.</p>
+      </div>
+    </footer>
+  </body>
+</html>
