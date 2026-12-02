@@ -133,15 +133,15 @@
         <p class="label hidden pb-1 sm:block">Three photographs</p>
       </div>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-12 md:items-start md:gap-7">
-        <figure class="md:col-span-6" data-reveal>
-          <div class="shot bg-paper-deep">
+      <div class="mt-10 grid gap-6 sm:grid-cols-3 sm:gap-7">
+        <figure data-reveal>
+          <div class="shot shot-equal bg-paper-deep">
             <img
               src="./images/front.jpg"
               width="760"
               height="1147"
               alt="Front view of the microscope: the black tube sits above the circular aperture in the base, lens frames resting in front."
-              class="aspect-[760/1147] w-full object-cover"
+              class="h-full w-full object-contain"
             />
           </div>
           <figcaption class="mt-3 flex items-baseline justify-between gap-4">
@@ -150,33 +150,35 @@
           </figcaption>
         </figure>
 
-        <figure class="md:col-span-3 md:mt-16" data-reveal style="--d: 0.1s">
-          <div class="shot bg-paper-deep">
+        <figure data-reveal style="--d: 0.1s">
+          <div class="shot shot-equal bg-paper-deep">
             <img
               src="./images/head.jpg"
               width="760"
               height="1147"
               alt="Close view of the black optical head hanging over the blue back plate."
-              class="aspect-[760/1147] w-full object-cover"
+              class="h-full w-full object-contain"
             />
           </div>
           <figcaption class="mt-3 flex items-baseline justify-between gap-4">
             <span class="label">Fig. 03 — The head</span>
+            <span class="label">Head</span>
           </figcaption>
         </figure>
 
-        <figure class="md:col-span-3 md:mt-32" data-reveal style="--d: 0.2s">
-          <div class="shot bg-paper-deep">
+        <figure data-reveal style="--d: 0.2s">
+          <div class="shot shot-equal bg-paper-deep">
             <img
               src="./images/wide.jpg"
               width="760"
               height="2219"
               alt="Full standing build against the blue back plate, head at the top and the base carrying the aperture."
-              class="aspect-[760/2219] max-h-[70vh] w-full object-cover md:max-h-none"
+              class="h-full w-full object-contain"
             />
           </div>
           <figcaption class="mt-3 flex items-baseline justify-between gap-4">
             <span class="label">Fig. 04 — Standing</span>
+            <span class="label">Full height</span>
           </figcaption>
         </figure>
       </div>

@@ -214,6 +214,24 @@
     transform: scale(1.035);
   }
 
+  /* equal frames for the photograph row: same size, photo fully visible */
+  .shot-equal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 2 / 3;
+  }
+
+  .shot-equal img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
+
+  .shot-equal:hover img {
+    transform: none;
+  }
+
   .hero-line {
     display: block;
     overflow: hidden;
