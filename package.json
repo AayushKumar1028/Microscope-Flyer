@@ -1,7 +1,13 @@
 {
+  "name": "microscope-flyer",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./src/style.css -o ./styles.css --minify",
+    "watch": "tailwindcss -i ./src/style.css -o ./styles.css --watch",
+    "serve": "python3 -m http.server 3000"
+  },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "tailwindcss": "^4.3.5",
-    "vite": "^8.4.0"
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }

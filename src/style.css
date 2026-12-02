@@ -1,4 +1,7 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+
+@source "../index.html";
+@source "./main.js";
 
 @theme {
   --color-paper: #f8f7f4;
