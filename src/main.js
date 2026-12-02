@@ -17,7 +17,11 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
   );
 
-  revealables.forEach((el) => observer.observe(el));
+  // anything already on screen at load should not wait for a scroll
+  revealables.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-in");
+    else observer.observe(el);
+  });
 }
 
 /* nav picks up a hairline once the page moves */
