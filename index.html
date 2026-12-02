@@ -40,6 +40,7 @@
         <div class="flex items-center gap-6 sm:gap-8">
           <a href="#photos" class="navlink hidden sm:inline">Photos</a>
           <a href="#assembly" class="navlink hidden sm:inline">Assembly</a>
+          <a href="#team" class="navlink hidden sm:inline">Team</a>
           <a href="#sheet" class="navlink hidden sm:inline">Sheet</a>
           <a href="#photos" class="btn">See the build</a>
         </div>
@@ -193,6 +194,36 @@
       </div>
     </section>
 
+    <section id="film" class="mx-auto max-w-[1240px] px-5 pb-20 sm:px-8 sm:pb-28">
+      <div class="flex items-end justify-between gap-8 border-t border-hair pt-10">
+        <h2 class="display text-[clamp(1.9rem,3.6vw,3rem)] leading-none" data-reveal>See it move.</h2>
+        <p class="label hidden pb-1 sm:block">Fig. 05 — Assembly loop</p>
+      </div>
+
+      <figure class="mt-8" data-reveal style="--d: 0.1s">
+        <div class="shot border border-hair bg-paper-deep">
+          <video
+            class="block w-full"
+            src="./images/microscope-animation.mp4"
+            poster="./images/hero.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            aria-label="Animation of the microscope being assembled from its printed parts."
+          >
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <figcaption class="mt-3 flex items-baseline justify-between gap-4">
+          <span class="label">The build, in motion</span>
+          <span class="label">Silent loop</span>
+        </figcaption>
+      </figure>
+    </section>
+
     <section id="assembly" class="bg-navy text-paper">
       <div class="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div data-reveal>
@@ -234,6 +265,53 @@
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section id="team" class="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-24">
+      <div class="flex items-end justify-between gap-8 border-b border-hair pb-5">
+        <h2 class="display text-[clamp(1.9rem,3.6vw,3rem)] leading-none" data-reveal>
+          Built by three.
+        </h2>
+        <p class="label hidden pb-1 sm:block">Table 01 — Who did what</p>
+      </div>
+
+      <div class="mt-10 overflow-x-auto" data-reveal style="--d: 0.08s">
+        <table class="w-full border-collapse text-left">
+          <caption class="sr-only">The work split across the three builders of the microscope.</caption>
+          <thead>
+            <tr class="border-b border-ink/25">
+              <th scope="col" class="label w-24 py-3 pr-6 align-bottom font-normal sm:w-40">Member</th>
+              <th scope="col" class="label py-3 align-bottom font-normal">Work</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-hair">
+              <th scope="row" class="py-5 pr-6 text-left align-top font-normal">
+                <span class="display block text-[1.3rem] leading-none">Kunj</span>
+              </th>
+              <td class="py-5 align-top text-sm leading-relaxed text-ink/65">
+                Painting · Assembling 3D prints · Lens holders CAD · Assembly of the 3D model
+              </td>
+            </tr>
+            <tr class="border-b border-hair">
+              <th scope="row" class="py-5 pr-6 text-left align-top font-normal">
+                <span class="display block text-[1.3rem] leading-none">Aayush</span>
+              </th>
+              <td class="py-5 align-top text-sm leading-relaxed text-ink/65">
+                Base CAD · Assembling the base · Refinements · Sales pitch design · Orthographics
+              </td>
+            </tr>
+            <tr class="border-b border-hair">
+              <th scope="row" class="py-5 pr-6 text-left align-top font-normal">
+                <span class="display block text-[1.3rem] leading-none">Tejas</span>
+              </th>
+              <td class="py-5 align-top text-sm leading-relaxed text-ink/65">
+                Eyepiece CAD · Eyepiece construction · Painting · 3D presentation
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 

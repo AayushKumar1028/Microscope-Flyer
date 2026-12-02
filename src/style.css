@@ -39,6 +39,10 @@
     display: block;
   }
 
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
